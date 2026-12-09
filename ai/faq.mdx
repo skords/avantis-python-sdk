@@ -15,6 +15,10 @@ description: "Common questions and the fixes check_setup will point you to."
     No. It signs with a delegate key that the contract limits to trading: positions, margin (withdrawals only ever pay your own wallet), referral intents and builder fees up to a cap you allowed. It cannot withdraw USDC from your account, approve spending or add other keys. Losses from trades are bounded by your policy caps and the daily loss limit.
   </Accordion>
 
+  <Accordion title="The AI called a market thin. Is it?">
+    No. Veranta is not an order book, so there is no depth to run out of. Every market fills from the LP vault at the oracle price plus a spread the risk engine derives from the leading venues, for any size up to the pair's cap. The positions open figure in the market tables is what other traders hold right now, which says nothing about your fill. The spread `quote_trade` shows for your size is the whole cost of liquidity, on BTC/USD and on the smallest pair alike.
+  </Accordion>
+
   <Accordion title="Why did a trade need confirmation?">
     The quote was at or above `confirmAboveNotionalUsd`, a threshold you set yourself (the presets set none). The model shows the sentence and only proceeds after your yes. Moving USDC into or out of a vault and granting an unlimited allowance always ask.
   </Accordion>
